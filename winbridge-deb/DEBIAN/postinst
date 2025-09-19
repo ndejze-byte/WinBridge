@@ -1,0 +1,18 @@
+#!/bin/sh
+set -e
+
+# Frissítsük a desktop adatbázist (menübe kerüljenek az ikonok)
+update-desktop-database /usr/share/applications >/dev/null 2>&1 || true
+
+# MIME társítások (.exe, .msi → winbridge-runner.desktop)
+if command -v xdg-mime >/dev/null 2>&1; then
+  xdg-mime default winbridge-runner.desktop application/x-ms-dosexec application/x-ms-dos-executable application/x-msi || true
+fi
+
+# Alap Windows runtime: Visual C++ 2015 (x86) – sok program ezt kéri
+if command -v winetricks >/dev/null 2>&1; then
+  # csendes telepítés, kevesebb log
+  WINEDEBUG=-all winetricks -q vcrun2015 || true
+fi
+
+exit 0

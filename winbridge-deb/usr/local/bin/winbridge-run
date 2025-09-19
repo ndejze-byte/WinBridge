@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# WinBridge Runner – egyszerű verzió
+
+FILE="$1"
+if [[ -z "$FILE" ]]; then
+  zenity --error --text="Nincs kiválasztott .exe fájl!"
+  exit 1
+fi
+
+# Log mappa
+WBROOT="$HOME/WinBridge"
+mkdir -p "$WBROOT/Logs"
+LOG="$WBROOT/Logs/$(date +%F_%H-%M-%S).log"
+
+# Futtatás
+echo "Futtatás: $FILE" | tee -a "$LOG"
+wine "$FILE" 2>&1 | tee -a "$LOG"

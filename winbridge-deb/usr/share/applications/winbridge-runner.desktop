@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=WinBridge Runner
+Exec=/usr/local/bin/winbridge-run %f
+Terminal=false
+Type=Application
+MimeType=application/x-ms-dos-executable;application/x-msi;
+Icon=utilities-terminal
+Categories=Utility;

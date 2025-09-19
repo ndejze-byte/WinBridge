@@ -1,0 +1,13 @@
+Package: winbridge
+Version: 1.0
+Section: utils
+Priority: optional
+Architecture: all
+Maintainer: WinBridge Project Team
+Depends: wine, winetricks, lutris, gamemode, mangohud, zenity, xdg-utils
+Description: Windows programok egyszerű futtatása Linux alatt
+ A WinBridge egy Linuxra készült környezet, amely lehetővé teszi Windows
+ programok és játékok futtatását Wine segítségével. Automatikusan kezeli
+ a .exe és .msi fájlokat, Windows-szerű mappastruktúrát hoz létre, és
+ játékbarát optimalizációt biztosít (DXVK, GameMode, MangoHud).
+ Ideális Windowsról Linuxra váltó felhasználóknak.
